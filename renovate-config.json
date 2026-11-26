@@ -2,6 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Shared Renovate preset of the getsoundfolk repositories. A repository extends it with github>getsoundfolk/.github:renovate-config",
   "extends": ["config:best-practices"],
+  "ignorePresets": [":pinDevDependencies"],
   "timezone": "Europe/Paris",
   "schedule": ["before 7am on Monday"],
   "minimumReleaseAge": "3 days",
