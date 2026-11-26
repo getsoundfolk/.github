@@ -1,0 +1,38 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate preset of the getsoundfolk repositories. A repository extends it with github>getsoundfolk/.github:renovate-config",
+  "extends": ["config:best-practices"],
+  "timezone": "Europe/Paris",
+  "schedule": ["before 7am on Monday"],
+  "minimumReleaseAge": "3 days",
+  "prConcurrentLimit": 5,
+  "labels": ["dependencies"],
+  "vulnerabilityAlerts": {
+    "labels": ["security"]
+  },
+  "packageRules": [
+    {
+      "description": "A pin has no release timestamp: no waiting period",
+      "matchUpdateTypes": ["pin"],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Patch updates in one group, merged once CI passes; a 0.x patch is compatible too (0.41.1 to 0.41.2)",
+      "matchUpdateTypes": ["patch"],
+      "groupName": "all non-major dependencies",
+      "automerge": true
+    },
+    {
+      "description": "Minor updates join the group, except on 0.x where a minor is breaking (0.41 to 0.42): those come one PR per package, reviewed by hand. The regex also covers ranges such as ^0.5.0 or ~0.3",
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": "!/^[\\^~=v]*0\\./",
+      "groupName": "all non-major dependencies",
+      "automerge": true
+    },
+    {
+      "description": "Major updates are never merged automatically",
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    }
+  ]
+}
